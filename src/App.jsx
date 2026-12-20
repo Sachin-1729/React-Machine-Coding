@@ -1,28 +1,44 @@
 
 import { lazy, Suspense } from "react";
 import { Routes, Route, Link } from "react-router";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 const Counter = lazy(() => {
   return import("./ReactFundamentals/Counter")
+})
+const Todo = lazy(() => {
+  return import("./ReactFundamentals/TodoList")
 })
 function App() {
 
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
 
     <Suspense fallback={<h2>Loading...</h2>}>
       {location.pathname === "/" ? (
-        
-      <nav>
-        <Link to="/counter">Counter Application</Link>
-      </nav>) : (
-        
-    <Routes>
-      
-        <Route path="/counter" element={<Counter />} />
 
-    </Routes>)}
+        <nav style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          justifyContent: "center"
+        }}>
+          <Link to="/counter">Counter Application</Link>
+          <Link to="/todo">To Do List Application</Link>
+        </nav>) : (
+        <>
+          <button onClick={() => navigate("/")}>
+            Back
+          </button>
+          <Routes>
+
+            <Route path="/counter" element={<Counter />} />
+            <Route path="/todo" element={<Todo />} />
+
+          </Routes>
+        </>
+      )}
 
 
 
