@@ -1,104 +1,157 @@
 import React, { useEffect, useRef, useState } from "react";
-import styles from "./card.module.css"
 
-function Card({title , priority , timeline , markasCompleted=false} )
-{
 
-    const [showMenu , setShowMenu] = useState(false);
+
+function Card({ id,title, priority, timeline, markasCompleted = false  , onDelete , onMarkasComplete}) {
+
+    const [showMenu, setShowMenu] = useState(false);
+
+
+
     const ref = useRef(null);
 
-    function handleOutsideClick(event){
-        if(!ref.current.contains(event.target))
-        {
+    function handleOutsideClick(event) {
+        if (ref.current && !ref.current.contains(event.target)) {
             setShowMenu(false);
         }
     }
 
-    useEffect(()=>{
+    
 
-       document.addEventListener("mousedown", handleOutsideClick);
+    useEffect(() => {
 
-         return () => {
-    document.removeEventListener("mousedown", handleOutsideClick);
-  };
+        document.addEventListener("mousedown", handleOutsideClick);
+
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+        };
 
     }, [])
 
     return (
-         <>
-     <div className= {`${styles["column"]}`} style={{border:"2px solid black",
-        width:"150px"
-     }}> 
+        <>
+
+            <div
+                style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    border: "1px solid black",
+                    borderRadius: "2%",
+                    alignItems: "center",
+                    width: "201px",
+                    padding: "10px",
+                    justifyContent: "space-between",
+                    backgroundColor: "#f8f8f8",
+                    margin:"20px"
+                }}
+            >
+
+                <div
+                    style={{
+                        height: "10px",
+                        width: "10px",
+                        backgroundColor: markasCompleted ? "green" : "red",
+                        borderRadius: "50%"
+                    }}
+                >
+                </div>
 
 
-                <div style={{fontSize:"20px"}} >{title}</div>
 
-                <div className= {`${styles["row"]} `} >
-                        <div style={{fontSize:"10px"}} >{timeline}</div>
-                        <div style={{fontSize:"10px"}} >{priority}</div>
-                           
-                           <div style={{fontSize:"10px" ,
-                            borderRadius:"50%",
-                            background:markasCompleted ? "green":"red",
-                            height:"10px",
-                            width:"10px"
-                           }} >
+                <div style={{
+                }}>
+                    <div>{title}</div>
+                    <div style={{
+                        display: "flex",
+                        flexDirection: "row",
+                        gap: "5px",
+                        fontSize: "10px",
 
+                    }} >
+                        <div>{timeline}</div>
+                        <div>.</div>
+                        <div>{priority}</div>
                     </div>
-                        <div 
-                         onClick={()=>{
-                            setShowMenu((prev)=>{
-                               return !prev;
-                            })
-                     
-                         }}
-                        style={{
-                                cursor: "pointer",
-                                fontSize: "22px",
-                                width: "20px"
-                                }}>
-
-                            ⋮
-                    </div>
-                 
-                  
 
                 </div>
-                
-             
-
-                
-                
-            
 
 
-     </div>
+                <div
+                 ref={ref}
+                >
 
-    
-          {showMenu && (
+                    <div
+                        style={{ cursor: "pointer" }}
+
+                        onClick={() => setShowMenu(true)}
+
+                    >
+                        ⋮
+                    </div>
+
+                    {showMenu && (<div
+                        style={{
+                            position: "relative"
+                        }}
+
+                    >
+
                         <div
-                        ref={ref}
-                        style={{display:"flex",
-                            flexDirection:"column",
-                            gap:"10px",
-                            zIndex:"100",
-                            border:"2px solid black",
-                            boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-                            height:"70px",
-                            width:"120px",
-                           
-                              
-                        }}>
-                        <button>
-                            Complete
-                        </button>
-                        <button>Delete</button>
-                        </div>
-                    )}
-     </>
 
-    
-    
+                            style={{
+                                position: "absolute",
+                                bottom: "-30px",
+
+
+                            }}
+
+                        >
+
+                            <div>
+                                <button 
+                                
+                                onClick={()=>onMarkasComplete(id)}
+                                
+                                >Mark as Complete</button>
+                                <button 
+                                
+                                onClick={()=>onDelete(id)}
+                                
+                                
+                                >Delete</button>
+                            </div>
+
+
+
+                        </div>
+
+
+                    </div>)}
+
+
+
+                </div>
+
+
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+        </>
+
+
+
 
     )
 }
