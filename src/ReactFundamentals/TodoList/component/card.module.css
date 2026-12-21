@@ -1,0 +1,22 @@
+.row{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    gap: 10px;
+}
+
+.width{
+    width: 82px;
+}
+
+
+.column{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.font{
+    font-size: 30px;
+}

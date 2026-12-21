@@ -6,7 +6,7 @@ const Counter = lazy(() => {
   return import("./ReactFundamentals/Counter")
 })
 const Todo = lazy(() => {
-  return import("./ReactFundamentals/TodoList")
+  return import("./ReactFundamentals/TodoList/Todolist")
 })
 function App() {
 
