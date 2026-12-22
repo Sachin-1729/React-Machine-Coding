@@ -5,24 +5,92 @@ function TicTacToe()
    
    const [board, setBoard] = useState(Array(9).fill(null));
    const [turn , setTurn] = useState("X");
+   const [winner , setWinner] = useState(null); 
+   const [draw , setDraw] = useState(null);
+   const winningPatterns = [ 
+    // Horizontal
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
 
+    // Vertical
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
 
+    // Diagonal
+    [0, 4, 8],
+    [2, 4, 6]
+];
+
+   function checkWinner(turn , updatedBoard)
+   {  
+   
+    for(let i = 0; i < winningPatterns.length; i++ )
+    {
+        const pattern = winningPatterns[i];
+
+        const isWin = pattern.every((i)=>{
+            return updatedBoard[i] == turn;
+        })
+
+        if(isWin)
+        {   
+            setWinner(turn)
+            return true;
+        }
+    }
+     
+    
+   }
+
+   function checkDraw(updatedBoard)
+   {
+   
+       const isDraw = updatedBoard.every((i)=>{
+           return   i !== null;
+       })
+
+       if(isDraw )
+       {  
+        setDraw(true);
+          return true;
+       }
+   }
   
 
    function playturn(turn , index)
    {
     
-    if(board[index] !== null)
+    if(board[index] !== null || winner)
     {
         return;
     }
-  
-   
-    setBoard((prev)=>{
-        const updatedBoard = [...prev];
+
+     const updatedBoard = [...board];
         updatedBoard[index] = turn;
-        return updatedBoard;
-    })
+        setBoard(updatedBoard)
+
+   
+
+  const isWin =  checkWinner(turn , updatedBoard);
+
+  if(isWin)
+  {
+    return;
+  }
+
+
+  checkDraw(updatedBoard)
+
+
+
+
+
+ 
+
+    
+
     setTurn((prev)=>{
         if(prev == "X")
         {
@@ -34,7 +102,7 @@ function TicTacToe()
     })
    }
 
-   console.log(board)
+ 
 
     
 
@@ -43,6 +111,10 @@ function TicTacToe()
       <h1>Tic Tac Toe</h1>
 
       <h3>Player Turn: {turn}</h3>
+
+      <h2>Winner: {winner}</h2>
+
+      {draw ?  (<h1>"Draw"</h1>): (null)}
 
 
       
@@ -80,7 +152,7 @@ function TicTacToe()
         })}
 
 
-        
+         
       </div>
     
     </>)
