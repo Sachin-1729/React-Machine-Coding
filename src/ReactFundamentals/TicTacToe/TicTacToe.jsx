@@ -23,6 +23,13 @@ function TicTacToe()
     [2, 4, 6]
 ];
 
+function resetGame() {
+    setBoard(Array(9).fill(null));
+    setTurn("X");
+    setWinner(null);
+    setDraw(false);
+}
+
    function checkWinner(turn , updatedBoard)
    {  
    
@@ -115,6 +122,8 @@ function TicTacToe()
       <h2>Winner: {winner}</h2>
 
       {draw ?  (<h1>"Draw"</h1>): (null)}
+
+      <button onClick={()=>resetGame()} >Reset</button>
 
 
       
