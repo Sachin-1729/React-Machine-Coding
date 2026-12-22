@@ -16,6 +16,10 @@ const TicTacToe = lazy(()=>{
 const User = lazy(()=>{
   return import("./ReactFundamentals/UserManagement/UserSearch")
 })
+
+const ShowMore = lazy(()=>{
+  return import("./ReactFundamentals/ShowMore/ShowMore")
+})
 function App() {
 
   const location = useLocation();
@@ -36,6 +40,7 @@ function App() {
           <Link to="/todo">To Do List Application</Link>
           <Link to="/tic-tac-toe">Tic Tac Toe</Link>
           <Link to="/users">Users Search</Link>
+          <Link to="showmoreless">Show More and Less</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -47,6 +52,7 @@ function App() {
             <Route path="/todo" element={<Todo />} />
             <Route path="/tic-tac-toe" element={<TicTacToe/>} />
             <Route path="/users" element={<User/>}/>
+            <Route path="/showmoreless" element={<ShowMore/>}/>
 
           </Routes>
         </>
