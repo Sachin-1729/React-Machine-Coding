@@ -7,12 +7,15 @@ function Search({handleSearch})
             justifyContent:"space-between",
             alignItems:"center",
             border:"2px solid black",
-            width:"195px",
+            width:"211px",
             height:"30PX",
          
         }}>
             <span>🔍</span>
-            <input style={{
+            <input 
+            onChange={(e)=>{handleSearch(e.target.value)}}
+
+            style={{
                 border:"none",
                 boxShadow:"none",
                  outline: "none"
