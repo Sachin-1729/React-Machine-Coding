@@ -20,6 +20,9 @@ const User = lazy(()=>{
 const ShowMore = lazy(()=>{
   return import("./ReactFundamentals/ShowMore/ShowMore")
 })
+const Tabs = lazy(()=>{
+  return import("./ReactFundamentals/Tabs/Tabs")
+})
 function App() {
 
   const location = useLocation();
@@ -41,6 +44,7 @@ function App() {
           <Link to="/tic-tac-toe">Tic Tac Toe</Link>
           <Link to="/users">Users Search</Link>
           <Link to="showmoreless">Show More and Less</Link>
+          <Link to="/tab">Tabs</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -53,6 +57,7 @@ function App() {
             <Route path="/tic-tac-toe" element={<TicTacToe/>} />
             <Route path="/users" element={<User/>}/>
             <Route path="/showmoreless" element={<ShowMore/>}/>
+            <Route path="/tab" element={<Tabs/>}/>
 
           </Routes>
         </>
