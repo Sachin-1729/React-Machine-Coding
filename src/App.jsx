@@ -23,6 +23,10 @@ const ShowMore = lazy(()=>{
 const Tabs = lazy(()=>{
   return import("./ReactFundamentals/Tabs/Tabs")
 })
+
+const Accordion = lazy(()=>{
+  return import("./ReactFundamentals/Accordion/Accordion")
+})
 function App() {
 
   const location = useLocation();
@@ -45,6 +49,7 @@ function App() {
           <Link to="/users">Users Search</Link>
           <Link to="showmoreless">Show More and Less</Link>
           <Link to="/tab">Tabs</Link>
+          <Link to="/accordion">Accordion</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -58,6 +63,7 @@ function App() {
             <Route path="/users" element={<User/>}/>
             <Route path="/showmoreless" element={<ShowMore/>}/>
             <Route path="/tab" element={<Tabs/>}/>
+            <Route path="/accordion" element={<Accordion/>}/>
 
           </Routes>
         </>
