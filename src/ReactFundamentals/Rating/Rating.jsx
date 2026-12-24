@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function Rating()
 { 
@@ -7,6 +7,19 @@ function Rating()
     console.log("Render");
     return 0;
   })
+
+  function callMewhenIGo()
+  {
+    console.log("I go")
+  }
+
+  useEffect(()=>{
+   console.log("rending in the use effect")
+
+   return(()=>{
+    callMewhenIGo()
+   })
+  },[])
 console.log("render the comp")
     return(
     <>
