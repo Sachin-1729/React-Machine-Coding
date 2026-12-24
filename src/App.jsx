@@ -30,6 +30,11 @@ const Accordion = lazy(()=>{
 const Modal = lazy(()=>{
   return import("./ReactFundamentals/Modal/Modal")
 })
+
+const Rating = lazy(()=>{
+  return import("./ReactFundamentals/Rating/Rating")
+})
+
 function App() {
 
   const location = useLocation();
@@ -54,6 +59,7 @@ function App() {
           <Link to="/tab">Tabs</Link>
           <Link to="/accordion">Accordion</Link>
           <Link to="/modal">Modal</Link>
+          <Link to="/rating">Rating</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -69,6 +75,7 @@ function App() {
             <Route path="/tab" element={<Tabs/>}/>
             <Route path="/accordion" element={<Accordion/>}/>
             <Route path="/modal" element={<Modal/>}/>
+            <Route path="/rating" element={<Rating/>}/>
 
           </Routes>
         </>
