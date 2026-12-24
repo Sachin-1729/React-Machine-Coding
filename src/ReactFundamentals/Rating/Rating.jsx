@@ -3,7 +3,11 @@ import { useState } from "react"
 function Rating()
 { 
   const [rating , setRating] = useState(null);
-
+  const[count , setCount] = useState(()=>{
+    console.log("Render");
+    return 0;
+  })
+console.log("render the comp")
     return(
     <>
     <div style={{
@@ -18,11 +22,13 @@ function Rating()
          {Array(5).fill().map((item , index)=>{
         return(
             <div
+            key={index}
             onClick={()=>{
                 setRating(index)
             }}
             style={{
-              
+
+                cursor:"pointer",
                 height:"20px",
                 width:"20px",
                 color: (index <= rating && rating != null) ? "red": "orange"
