@@ -14,8 +14,7 @@ function Progress()
     function IncreaseWidth()
     {
           
-            return function()
-            { 
+           
                
                if(progressref.current < 100 )
                 {       
@@ -26,7 +25,7 @@ function Progress()
                }
               
                
-            }
+            
     }
 
     function ResetProgress()
@@ -45,10 +44,10 @@ function Progress()
 
   function handleStart()
   {
-    const getProgress = IncreaseWidth();
+    
     
    timer.current  = setInterval(() => {       
-      getProgress()
+       IncreaseWidth();
     }, 100);
 
   }
