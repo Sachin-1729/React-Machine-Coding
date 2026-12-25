@@ -39,6 +39,10 @@ const Progress = lazy(()=>{
   return import("./ReactFundamentals/Progress/Progress")
 })
 
+const ShoppingCart = lazy(()=>{
+  return import("./ReactFundamentals/ShoppingCart/ShoppingCart");
+})
+
 function Router() {
 
   const location = useLocation();
@@ -65,6 +69,7 @@ function Router() {
           <Link to="/modal">Modal</Link>
           <Link to="/rating">Rating</Link>
           <Link to="/progress">Progress</Link>
+          <Link to="/shopping">Shopping Cart with add, remove and quantity updates</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -82,6 +87,7 @@ function Router() {
             <Route path="/modal" element={<Modal/>}/>
             <Route path="/rating" element={<Rating/>}/>
             <Route path="/progress" element={<Progress/>}/>
+            <Route path="/shopping" element={<ShoppingCart/>}/>
 
           </Routes>
         </>
