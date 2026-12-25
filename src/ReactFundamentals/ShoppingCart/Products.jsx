@@ -6,22 +6,9 @@ function Products({products , setCartItem , cartItem , handleCart})
     return(<>
 
   <div
-    style={{
-       
-    }}
+ 
   >
-    <div
-      
-      style={{
-        position:"fixed",
-        top:0,
-        left:0,
-     
-      }}
-    >
-              <h1>Shopping Cart</h1>
 
-    </div>
  
 
   </div>
