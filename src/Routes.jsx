@@ -2,6 +2,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route, Link } from "react-router";
 import { useLocation, useNavigate } from "react-router";
+
 const Counter = lazy(() => {
   return import("./ReactFundamentals/Counter")
 })
@@ -42,6 +43,13 @@ const Progress = lazy(()=>{
 const ShoppingCart = lazy(()=>{
   return import("./ReactFundamentals/ShoppingCart/ShoppingCart");
 })
+const MultistepForm = lazy(()=>{
+  return import("./ReactIntermediate/MultiStepForm/Form")
+})
+
+const Comment = lazy(()=>{
+  return import("./ReactIntermediate/CommentReply/Comment")
+})
 
 function Router() {
 
@@ -70,6 +78,8 @@ function Router() {
           <Link to="/rating">Rating</Link>
           <Link to="/progress">Progress</Link>
           <Link to="/shopping">Shopping Cart with add, remove and quantity updates</Link>
+          <Link to="/form">Multi Step Form</Link>
+          <Link to="/comment">Comment & Replies</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -88,6 +98,8 @@ function Router() {
             <Route path="/rating" element={<Rating/>}/>
             <Route path="/progress" element={<Progress/>}/>
             <Route path="/shopping" element={<ShoppingCart/>}/>
+            <Route path="/form" element={<MultistepForm/>}/>
+            <Route path="/comment" element={<Comment/>}/>
 
           </Routes>
         </>
