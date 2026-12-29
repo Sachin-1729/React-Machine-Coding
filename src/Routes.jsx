@@ -51,6 +51,10 @@ const Comment = lazy(()=>{
   return import("./ReactIntermediate/CommentReply/Comment")
 })
 
+const FileExplorer  = lazy(()=>{
+  return import("./ReactIntermediate/FileExplorer/FileExplorer")
+})
+
 function Router() {
 
   const location = useLocation();
@@ -80,6 +84,7 @@ function Router() {
           <Link to="/shopping">Shopping Cart with add, remove and quantity updates</Link>
           <Link to="/form">Multi Step Form</Link>
           <Link to="/comment">Comment & Replies</Link>
+          <Link to="file">File Explorer</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -100,6 +105,7 @@ function Router() {
             <Route path="/shopping" element={<ShoppingCart/>}/>
             <Route path="/form" element={<MultistepForm/>}/>
             <Route path="/comment" element={<Comment/>}/>
+            <Route path="/file" element={<FileExplorer/>}/>
 
           </Routes>
         </>
