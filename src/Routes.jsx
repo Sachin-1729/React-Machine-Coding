@@ -1,6 +1,6 @@
 
 import { lazy, Suspense } from "react";
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route, Link, UNSAFE_LocationContext } from "react-router";
 import { useLocation, useNavigate } from "react-router";
 
 const Counter = lazy(() => {
@@ -55,6 +55,10 @@ const FileExplorer  = lazy(()=>{
   return import("./ReactIntermediate/FileExplorer/FileExplorer")
 })
 
+const Pagination = lazy(()=>{
+  return import("./ReactIntermediate/Pagination/Pagination")
+})
+
 function Router() {
 
   const location = useLocation();
@@ -85,6 +89,7 @@ function Router() {
           <Link to="/form">Multi Step Form</Link>
           <Link to="/comment">Comment & Replies</Link>
           <Link to="file">File Explorer</Link>
+          <Link to ="/pagination">Pagination</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -106,6 +111,7 @@ function Router() {
             <Route path="/form" element={<MultistepForm/>}/>
             <Route path="/comment" element={<Comment/>}/>
             <Route path="/file" element={<FileExplorer/>}/>
+            <Route path="/pagination" element={<Pagination/>}/>
 
           </Routes>
         </>
