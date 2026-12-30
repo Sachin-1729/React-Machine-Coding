@@ -7,6 +7,7 @@ function Pagination()
     const limit = 8;
     const[currentPage , setCurrentPage] = useState(1);
     const totalPage = productList.length / limit
+
    
 
     useEffect(()=>{
@@ -16,10 +17,11 @@ function Pagination()
         let end = limit*currentPage
      
         for(let i = start; i < end; i++)
-        {   
+        {  
             if(productList[i])
             {
                    firstEightProduct.push(productList[i]);
+                
 
             }
          
@@ -87,7 +89,7 @@ function Pagination()
             )}  
             </div>
             <div>
-                <span>Showing: { limit*(currentPage - 1) + 1} to {limit*currentPage}</span>
+                <span>Showing: { limit*(currentPage - 1) + 1} to {Math.min(limit * currentPage, productList.length)}</span>
             </div>
 
         </div>
