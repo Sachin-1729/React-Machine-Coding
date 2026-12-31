@@ -58,7 +58,9 @@ const FileExplorer  = lazy(()=>{
 const Pagination = lazy(()=>{
   return import("./ReactIntermediate/Pagination/Pagination")
 })
-
+const DropDown = lazy(()=>{
+  return import("./ReactIntermediate/Dropdown/Parent")
+})
 function Router() {
 
   const location = useLocation();
@@ -90,6 +92,7 @@ function Router() {
           <Link to="/comment">Comment & Replies</Link>
           <Link to="file">File Explorer</Link>
           <Link to ="/pagination">Pagination</Link>
+          <Link to="/dropdown">DropDown</Link>
         </nav>) : (
         <>
           <button onClick={() => navigate("/")}>
@@ -112,6 +115,7 @@ function Router() {
             <Route path="/comment" element={<Comment/>}/>
             <Route path="/file" element={<FileExplorer/>}/>
             <Route path="/pagination" element={<Pagination/>}/>
+            <Route path="dropdown" element={<DropDown/>}/>
 
           </Routes>
         </>
